@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>内部 PTE 练习</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root{
+      --bg:#fff;--bg-alt:#f6f8fa;--fg:#1f2328;--fg-soft:#59636e;--fg-mute:#848e98;
+      --line:#d1d9e0;--line-soft:#eaeef2;--accent:#1f6feb;
+      --font:"Inter","Noto Sans SC",-apple-system,sans-serif;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:var(--font);color:var(--fg);background:var(--bg);
+         font-size:15px;-webkit-font-smoothing:antialiased;}
+    .wrap{max-width:760px;margin:0 auto;padding:64px 24px 80px;}
+    .eyebrow{font-size:12px;font-weight:600;color:var(--fg-mute);letter-spacing:.12em;
+             text-transform:uppercase;margin-bottom:14px;}
+    h1{font-size:36px;font-weight:700;letter-spacing:-.025em;margin-bottom:14px;}
+    .lead{font-size:16px;color:var(--fg-soft);line-height:1.6;margin-bottom:42px;}
+    .cards{display:grid;grid-template-columns:1fr;gap:14px;}
+    .card{display:block;text-decoration:none;color:inherit;
+          padding:20px 22px;border:1px solid var(--line-soft);border-radius:12px;
+          background:#fff;transition:border-color .15s,transform .15s,box-shadow .15s;}
+    .card:hover{border-color:var(--line);transform:translateY(-2px);
+                box-shadow:0 4px 14px rgba(31,35,40,.05);}
+    .card-row{display:flex;align-items:center;gap:14px;}
+    .card-tag{font-size:11px;font-weight:700;color:var(--accent);letter-spacing:.05em;
+              background:#eaf2ff;padding:3px 8px;border-radius:6px;}
+    .card-title{font-size:17px;font-weight:600;}
+    .card-arrow{margin-left:auto;color:var(--fg-mute);font-size:18px;}
+    .card-desc{font-size:13px;color:var(--fg-soft);margin-top:8px;line-height:1.5;}
+    .card-meta{font-size:12px;color:var(--fg-mute);margin-top:10px;display:flex;gap:14px;flex-wrap:wrap;}
+    .card.disabled{opacity:.55;cursor:not-allowed;}
+    .card.disabled:hover{transform:none;box-shadow:none;border-color:var(--line-soft);}
+    .card.disabled .card-arrow{display:none;}
+    .footer{margin-top:60px;padding-top:24px;border-top:1px solid var(--line-soft);
+            color:var(--fg-mute);font-size:12px;}
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <p class="eyebrow">内部使用 · 持续更新中</p>
+    <h1>PTE 题型练习</h1>
+    <p class="lead">
+      用最适合零基础同学的方式练习：边听边读、节奏跟读、专项打分。<br>
+      所有题目均可调速、重听、卡拉OK 跟读。
+    </p>
+
+    <div class="cards">
+      <a class="card" href="hiw.html">
+        <div class="card-row">
+          <span class="card-tag">听力</span>
+          <span class="card-title">HIW · Highlight Incorrect Words</span>
+          <span class="card-arrow">→</span>
+        </div>
+        <p class="card-desc">
+          屏幕上有几个词被替换成了别的；音频按原文朗读。听到不一致就点出来。
+        </p>
+        <div class="card-meta">
+          <span id="hiwCount">13 道题</span>
+          <span>卡拉OK 跟读</span>
+          <span>自动判分</span>
+        </div>
+      </a>
+
+      <div class="card disabled">
+        <div class="card-row">
+          <span class="card-tag" style="background:var(--bg-alt);color:var(--fg-mute);">即将上线</span>
+          <span class="card-title">更多题型…</span>
+        </div>
+        <p class="card-desc">SST / FIB / RFIB 等题型按需添加。</p>
+      </div>
+    </div>
+
+    <div class="footer">
+      © 大骐 · 内部教学使用 · <span id="year"></span>
+    </div>
+  </main>
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+    fetch("hiw_data.json").then(r => r.json()).then(d => {
+      document.getElementById("hiwCount").textContent = `${d.length} 道题`;
+    }).catch(() => {});
+  </script>
+</body>
+</html>

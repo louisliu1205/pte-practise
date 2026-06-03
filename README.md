@@ -4,7 +4,7 @@
 
 ## 在线访问
 
-部署后地址：https://louisliu1205.github.io/pte-practice/
+部署后地址：https://louisliu1205.github.io/pte-practise/
 
 ## 本地预览
 
